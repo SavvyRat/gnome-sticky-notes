@@ -1,9 +1,11 @@
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import St from 'gi://St';
 import Meta from 'gi://Meta';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 export default class StickyNotesExtension extends Extension {
     enable() {
+        console.log('[StickyNotes] enable() called');
         this._container = new St.BoxLayout({
             style: 'background-color: #fef08a; color: #1c1917; padding: 12px; border-radius: 8px;',
             reactive: true,
@@ -19,8 +21,13 @@ export default class StickyNotesExtension extends Extension {
     }
 
     _updateLayer() {
-        global.window_group.set_child_below_sibling(this._container, null);
+        // wallpaper fix? goes behind it for some reason..
+        global.window_group.set_child_above_sibling(
+            this._container,
+            Main.layoutManager._backgroundGroup
+        );
 
+        // incase DING:
         for (const actor of global.get_window_actors()) {
             const win = actor.get_meta_window();
             if (win && win.get_window_type() === Meta.WindowType.DESKTOP) {
