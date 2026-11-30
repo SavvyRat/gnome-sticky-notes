@@ -1,0 +1,6 @@
+{
+  "uuid": "sticky-notes@savvyrat.dev",
+  "name": "Sticky Notes",
+  "description": "A GNOME Desktop Sticky Notes widget!",
+  "shell-version": ["51"]
+}
